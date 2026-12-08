@@ -19,6 +19,11 @@ from app.services.analysis_service import AnalysisService
 TEST_DATABASE_NAME = "market_orbit_phase6_jsonb_test"
 ALLOWED_TEST_HOSTS = {"localhost", "127.0.0.1", "::1"}
 
+pytestmark = pytest.mark.skipif(
+    not os.environ.get("PHASE6_TEST_DATABASE_URL"),
+    reason="PHASE6_TEST_DATABASE_URL not configured; skipping PostgreSQL JSONB integration test.",
+)
+
 
 def _validated_test_url():
     """Return only a validated dedicated test URL; never fall back to app settings."""
